@@ -1,0 +1,6 @@
+CIRCUITPY_WIFI_SSID = "Your_SSID"  # Special variable recognized by web workflow
+CIRCUITPY_WIFI_PASSWORD = "Your_Wifi_Password"  # Special variable recognized by web workflow
+TIMEZONE = "America/New_York"
+GoogleHealth_ClientID = ""
+GoogleHealth_Client_Secret = ""
+GoogleHealth_First_Refresh_Token = ""
