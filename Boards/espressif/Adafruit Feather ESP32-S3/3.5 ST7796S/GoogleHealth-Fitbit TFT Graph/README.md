@@ -1,0 +1,1 @@
+I have a [learn guide hosted by Adafruit](https://adafruit-playground.com/u/DJDevon3/pages/fitbit-to-googlehealth-api) which explains the Fitbit API changes to Google Health API. It skips the migration development path and goes straight to using Google Health API from the start. 
