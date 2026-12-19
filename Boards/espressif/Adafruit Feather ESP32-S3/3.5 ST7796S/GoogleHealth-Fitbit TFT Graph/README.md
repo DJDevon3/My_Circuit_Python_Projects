@@ -8,8 +8,10 @@ I have a [learn guide hosted by Adafruit](https://adafruit-playground.com/u/DJDe
 - Coordiate bar color changes depending on last most current BPM instead of overall highest
 - Retains 24 hours of data points in 15 minute averaged intervals (96 of them)
 
-![](https://github.com/DJDevon3/My_Circuit_Python_Projects/blob/main/Boards/espressif/Adafruit%20Feather%20ESP32-S3/3.5%20ST7796S/GoogleHealth-Fitbit%20TFT%20Graph/Fitbit_Graph_Improved2.PNG?raw=true)
+## Demonstration TFT Output
+![](https://github.com/DJDevon3/My_Circuit_Python_Projects/blob/main/Boards/espressif/Adafruit%20Feather%20ESP32-S3/3.5%20ST7796S/GoogleHealth-Fitbit%20TFT%20Graph/Screenshot.bmp)
 
+## Demonstration REPL/Console Output
 ```py
 Connecting to WiFi...
 Connected!
@@ -18,16 +20,16 @@ No replacement refresh token received.
 Keeping existing refresh token.
 
 Requesting Google Health 24-Hour Heart Rate Data
-From: 2026-12-18 06:00 to: 2026-12-19 06:00
-Last Sync: 2026-12-19 06:00
+From: 2026-12-18 08:45 to: 2026-12-19 08:45
+Last Sync: 2026-12-19 08:45
 Intervals Available: 96
-Average BPM: [71, 71, 74, 72, 71, 67, 67, 67, 78, 92, 109, 98, 93, 83, 81, 78, 70, 69, 69, 69, 70, 79, 85, 86, 85, 81, 79, 79, 83, 90, 86, 76, 77, 73, 71, 70, 71, 70, 69, 68, 78, 89, 77, 72, 75, 69, 73, 73, 71, 72, 73, 77, 91, 95, 87, 85, 78, 76, 75, 76, 75, 75, 90, 100, 93, 89, 80, 81, 77, 80, 80, 80, 80, 77, 78, 78, 77, 77, 76, 76, 76, 78, 75, 78, 73, 74, 76, 76, 74, 71, 71, 73, 72, 70, 70, 70]
+Average BPM: [98, 93, 83, 81, 78, 70, 69, 69, 69, 70, 79, 85, 86, 85, 81, 79, 79, 83, 90, 86, 76, 77, 73, 71, 70, 71, 70, 69, 68, 78, 89, 77, 72, 75, 69, 73, 73, 71, 72, 73, 77, 91, 95, 87, 85, 78, 76, 75, 76, 75, 75, 90, 100, 93, 89, 80, 81, 77, 80, 80, 80, 80, 77, 78, 78, 77, 77, 76, 76, 76, 78, 75, 78, 73, 74, 76, 76, 74, 71, 71, 73, 72, 70, 70, 70, 71, 71, 65, 69, 67, 65, 69, 69, 68, 73, 89]
 Device: Charge 5
 Battery Level: 63
 Battery Status: Medium
 
 Finished!
-Board Uptime: 24 hours
+Board Uptime: 7 minutes
 Next Update in: 15 minutes
 ===============================
 ```
