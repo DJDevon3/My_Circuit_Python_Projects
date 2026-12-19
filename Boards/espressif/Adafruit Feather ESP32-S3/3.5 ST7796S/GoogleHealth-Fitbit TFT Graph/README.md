@@ -7,6 +7,7 @@ I have a [learn guide hosted by Adafruit](https://adafruit-playground.com/u/DJDe
 - Graphs are now a rolling stream instead of resetting every night at midnight.
 - Coordiate bar color changes depending on last most current BPM instead of overall highest
 - Retains 24 hours of data points in 15 minute averaged intervals (96 of them)
+- Watch battery percentage and icon
 
 ## Demonstration TFT Output
 ![](https://github.com/DJDevon3/My_Circuit_Python_Projects/blob/main/Boards/espressif/Adafruit%20Feather%20ESP32-S3/3.5%20ST7796S/GoogleHealth-Fitbit%20TFT%20Graph/Screenshot.bmp)
