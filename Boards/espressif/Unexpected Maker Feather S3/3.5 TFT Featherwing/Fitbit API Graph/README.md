@@ -1,5 +1,8 @@
-## Circuit Python Fitbit API Graph Example
+# Fibit API is now 100% deprecated. This code no longer works.
+## Instead please use [GoogleHealh-Fitbit project code](https://github.com/DJDevon3/My_Circuit_Python_Projects/tree/main/Boards/espressif/Adafruit%20Feather%20ESP32-S3/3.5%20ST7796S/GoogleHealth-Fitbit%20TFT%20Graph)
 
+
+### Original Fitbit API Graph Project
 ![Cartesian Graph Screenshot](https://raw.githubusercontent.com/DJDevon3/My_Circuit_Python_Projects/main/Boards/espressif/Unexpected%20Maker%20Feather%20S3/3.5%20TFT%20Featherwing/Fitbit%20API%20Graph/screenshots/Relaxing.bmp)
 - Past 15 minutes of heart rate data plotted in cartesian graph. Fitbit must be running in the background on a mobile device to relay data to Fitbits server.
 
