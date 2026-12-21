@@ -31,7 +31,7 @@ displayio.release_displays()
 
 DISPLAY_WIDTH = 480
 DISPLAY_HEIGHT = 320
-DISPLAY_ROTATION = 180
+DISPLAY_ROTATION = 0  # 2026 ST7796S corrected driver
 
 # Initialize 3.5" ST7796S TFT Display
 spi = board.SPI()
@@ -387,15 +387,15 @@ def bar_color(heart_rate):
     return heart_rate_color
 
 # Battery Icon
-sprite_sheet2, palette = adafruit_imageload.load(
+vbat_sheet, vbat_palette = adafruit_imageload.load(
     "/icons/vbat_spritesheet.bmp", bitmap=displayio.Bitmap, palette=displayio.Palette
 )
-sprite = displayio.TileGrid(
-    sprite_sheet2, pixel_shader=palette,
+vbat_grid = displayio.TileGrid(
+    vbat_sheet, pixel_shader=vbat_palette,
     width=1, height=1, tile_width=11, tile_height=20
 )
 sprite_group = displayio.Group(scale=1)
-sprite_group.append(sprite)
+sprite_group.append(vbat_grid)
 sprite_group.x = 470
 sprite_group.y = 2
 
@@ -893,33 +893,26 @@ while True:
                 watch_name_label.text = device_name
                 watch_bat_label.text = str(battery_level) + "%"
                 watch_bat_shadow.text = str(battery_level) + "%"
-
                 watch_battery_percent = int(battery_level)
                 watch_battery_percent = int(watch_battery_percent)
-
                 if watch_battery_percent >= 90:
-                    watch_bat_label.color = GREEN
-                    sprite[0] = 0
-                elif watch_battery_percent >= 60:
-                    watch_bat_label.color = LIGHTBLUE
-                    sprite[0] = 1
+                    vbat_grid[0] = 0 # Green
+                elif watch_battery_percent >= 70:
+                    vbat_grid[0] = 1  # Blue
                 elif watch_battery_percent >= 30:
-                    watch_bat_label.color = YELLOW
-                    sprite[0] = 2
-                elif watch_battery_percent >= 15:
-                    watch_bat_label.color = RED
-                    sprite[0] = 3
-                elif watch_battery_percent >= 1:
-                    watch_bat_label.color = MAGENTA
-                    sprite[0] = 4
+                    vbat_grid[0] = 2  # Yellow
+                elif watch_battery_percent >= 10:
+                    vbat_grid[0] = 3  # Orange
+                elif watch_battery_percent >= 5:
+                    vbat_grid[0] = 4  # Red
                 else:
-                    sprite[0] = 5
+                    vbat_grid[0] = 5  # Plug
                     watch_bat_label.color = WHITE
-
+                    
                 if debug:
                     print(f"Battery: {watch_battery_percent}")
                     print(f"Color: {hex(watch_bat_label.color)}")
-                    print(f"Sprite: {sprite[0]}")
+                    print(f"Sprite: {vbat_grid[0]}")
 
         print("\nFinished!")
         print("Board Uptime:", time_calc(time.monotonic()))  # Board Up-Time seconds
@@ -945,7 +938,7 @@ while True:
         vfs = storage.VfsFat(sdcard)
         storage.mount(vfs, "/sd")
         print("Taking Screenshot... ")
-        save_pixels("/sd/Active.bmp", display)
+        save_pixels("/sd/Screenshot.bmp", display)
         print("Screenshot Saved")
         storage.umount(vfs)
         print("SD Card Unmounted")  # Do not remove SD card until unmounted
