@@ -1,18 +1,18 @@
-# SPDX-FileCopyrightText: 2026 DJDevon3 with OpenAI ChatGPT 3.5
+# SPDX-FileCopyrightText: 2026 DJDevon3
 # SPDX-License-Identifier: MIT
-# Circuit Python Driver for ST7796S display
-# https://help.openai.com/en/articles/6825453-chatgpt-release-notes
-# https://chat.openai.com/share/22db9572-8ad6-4dfc-8b97-43f60afc2ef3
+# CircuitPython Driver for ST7796S display
 
 # imports
 from busdisplay import BusDisplay
 
 try:
     import typing
+    from typing import Any
 
     from fourwire import FourWire
 except ImportError:
     pass
+
 
 # Landscape Mode
 _INIT_SEQUENCE = bytearray(
@@ -36,15 +36,14 @@ class ST7796S(BusDisplay):
     def __init__(
         self, bus: FourWire, *, portrait: bool = False, invert: bool = False, **kwargs: Any
     ):
-        init_sequence = _INIT_SEQUENCE
+        init_sequence = bytearray(_INIT_SEQUENCE)
+
         if portrait:
-            init_sequence += (
-                b"\x36\x01\x48"  # _MADCTL for portrait mode
-            )
+            init_sequence += b"\x36\x01\x88"  # MADCTL for portrait mode
         else:
-            init_sequence += (
-                b"\x36\x01\x28"  # _MADCTL for landscape mode
-            )
+            init_sequence += b"\x36\x01\xE8"  # MADCTL for corrected landscape mode
+
         if invert:
-            init_sequence += b"\x21\x00"  # _INVON
+            init_sequence += b"\x21\x00"  # INVON
+
         super().__init__(bus, init_sequence, **kwargs)
